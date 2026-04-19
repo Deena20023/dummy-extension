@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+      padding: 12px;
+      width: 280px;
+      background: #f4f6f8;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .file-name {
+      font-size: 13px;
+      color: #0073b1;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: #0073b1;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #eef3f8;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .upload-box {
+      border: 1px dashed #ccc;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      cursor: pointer;
+      background: #fafafa;
+    }
+
+    .upload-box:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Resume Card -->
+  <div class="card">
+    <div class="title">Resume</div>
+
+    <div id="uploadBox" class="upload-box">
+      Click to upload (.pdf / .txt)
+    </div>
+
+    <input type="file" id="resumeUpload" class="hidden-input" accept=".pdf,.txt" />
+
+    <div id="fileName" class="file-name"></div>
+    <div id="status" class="status"></div>
+
+    <button id="clearResume" class="btn btn-secondary">Clear Resume</button>
+  </div>
+
+  <!-- Action Card -->
+  <div class="card">
+    <div class="title">Actions</div>
+
+    <button id="open" class="btn btn-primary">
+      Open Job Assistant
+    </button>
+  </div>
+
+  <script src="lib/pdf.min.js"></script>
+  <script src="popup.js"></script>
+
+</body>
+</html>

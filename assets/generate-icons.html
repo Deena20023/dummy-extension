@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<h2>Right-click each icon below and "Save image as" to assets/icons/</h2>
+<p>icon-16.png:</p><canvas id="c16" width="16" height="16"></canvas>
+<p>icon-48.png:</p><canvas id="c48" width="48" height="48"></canvas>
+<p>icon-128.png:</p><canvas id="c128" width="128" height="128"></canvas>
+<script>
+function drawIcon(id, size) {
+  const canvas = document.getElementById(id);
+  const ctx = canvas.getContext("2d");
+  // Background circle
+  ctx.fillStyle = "#0073b1";
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.fill();
+  // Letter "J"
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `bold ${size * 0.55}px sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("J", size/2, size/2 + size * 0.03);
+}
+drawIcon("c16", 16);
+drawIcon("c48", 48);
+drawIcon("c128", 128);
+
+// Auto-download links
+["c16","c48","c128"].forEach(id => {
+  const canvas = document.getElementById(id);
+  const link = document.createElement("a");
+  const size = id.replace("c","");
+  link.download = `icon-${size}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.textContent = ` [Download icon-${size}.png]`;
+  canvas.parentElement.appendChild(link);
+});
+</script>
+</body>
+</html>

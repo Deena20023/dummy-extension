@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Job Assist NLP",
+  "version": "1.0",
+  "description": "Extract and analyze job descriptions using NLP",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["*://*.linkedin.com/*"],
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.linkedin.com/jobs/*"],
+      "js": ["lib/pdf.min.js", "lib/compromise.min.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
